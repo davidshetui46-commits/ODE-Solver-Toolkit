@@ -29,6 +29,8 @@
         .solver-card {
             transition: 0.3s;
             height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         .solver-card:hover {
             transform: translateY(-5px);
@@ -40,19 +42,11 @@
     </style>
 </head>
 <body>
-
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/">ODE Solver Toolkit</a>
-        <span class="navbar-text text-white">Dashboard</span>
-    </div>
-</nav>
-
 <main class="main-content">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold mb-0">Dashboard</h3>
-        <span class="text-muted">ODE Solver Toolkit</span>
+        <a href="/" class="btn btn-outline-dark btn-sm">&larr; Back to Home</a>
     </div>
 
     <section class="welcome mb-4">
@@ -92,7 +86,7 @@
                 <div class="solver-icon">&#x1D465;&#x2032;</div>
                 <h5>First-Order ODE</h5>
                 <p class="text-muted">Solve first-order differential equations and find particular solutions.</p>
-                <a href="/first-order" class="btn btn-primary mt-auto">Open Solver</a>
+                <a href="/first-order" class="btn btn-primary mt-auto w-100">Open Solver</a>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
@@ -100,7 +94,7 @@
                 <div class="solver-icon">&#x1D465;&#x2033;</div>
                 <h5>Second-Order ODE</h5>
                 <p class="text-muted">Solve second-order equations and classify characteristic roots.</p>
-                <a href="/second-order" class="btn btn-primary">Open Solver</a>
+                <a href="/second-order" class="btn btn-primary mt-auto w-100">Open Solver</a>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
@@ -108,7 +102,7 @@
                 <div class="solver-icon">&#x2248;</div>
                 <h5>Numerical Methods</h5>
                 <p class="text-muted">Compare Euler and Runge-Kutta numerical solutions.</p>
-                <a href="/numerical" class="btn btn-primary">Open Solver</a>
+                <a href="/numerical" class="btn btn-primary mt-auto w-100">Open Solver</a>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
@@ -116,15 +110,10 @@
                 <div class="solver-icon">&#x2112;</div>
                 <h5>Laplace Transform</h5>
                 <p class="text-muted">Solve differential equations using Laplace transforms.</p>
-                <a href="/laplace" class="btn btn-primary">Open Solver</a>
+                <a href="/laplace" class="btn btn-primary mt-auto w-100">Open Solver</a>
             </div>
         </div>
     </div>
-
-    <footer class="text-center text-muted mt-5">
-        ODE Solver Toolkit | Academic Project 2026/2027
-    </footer>
-
 </main>
 
 </body>

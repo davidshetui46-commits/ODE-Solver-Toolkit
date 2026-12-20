@@ -309,61 +309,84 @@ def laplace():
     transform = None
     partial_fractions = None
     solution = None
-    initial_y = None
-    initial_dy = None
-    error = None
+    residual = None
     graph_data = None
+    error = None
 
-    try:
-        # Differential equation:
-        # y'' + 3y' + 2y = 2
-        # Initial conditions: y(0)=0, y'(0)=0
+    # Default values
+    a_value = 1
+    b_value = 3
+    c_value = 2
+    d_value = 2
+    y0_value = 0
+    dy0_value = 0
 
-        Y = 2 / (s * (s + 1) * (s + 2))
+    if request.method == "POST":
+        try:
+            a_value = float(request.form.get("a"))
+            b_value = float(request.form.get("b"))
+            c_value = float(request.form.get("c"))
+            d_value = float(request.form.get("d"))
+            y0_value = float(request.form.get("y0"))
+            dy0_value = float(request.form.get("dy0"))
 
-        partial = sp.apart(Y, s)
+            if a_value == 0:
+                raise ValueError("Coefficient a cannot be zero.")
 
-        result = sp.inverse_laplace_transform(
-            Y, s, t
-        )
+            # Laplace transform symbols
+            s = sp.symbols("s")
+            t = sp.symbols("t", real=True, nonnegative=True)
 
-        equation = "y'' + 3y' + 2y = 2"
-        transform = sp.latex(Y)
-        partial_fractions = sp.latex(partial)
-        solution = sp.latex(result)
+            a = sp.Float(a_value)
+            b = sp.Float(b_value)
+            c = sp.Float(c_value)
+            d = sp.Float(d_value)
+            y0 = sp.Float(y0_value)
+            dy0 = sp.Float(dy0_value)
 
-        # Verify initial conditions
-        initial_y = sp.simplify(result.subs(t, 0))
+            # Laplace transform of the equation
+            Y = sp.simplify(
+                (d / s + a * (s * y0 + dy0) + b * y0)
+                / (a * s**2 + b * s + c)
+            )
 
-        initial_dy = sp.simplify(
-            sp.diff(result, t).subs(t, 0)
-        )
+            partial = sp.apart(Y, s)
 
-        # Verify the differential equation
-        residual = sp.simplify(
-            sp.diff(result, t, 2)
-            + 3 * sp.diff(result, t)
-            + 2 * result - 2
-        )
+            result = sp.inverse_laplace_transform(Y, s, t)
 
-        # Generate graph values
-        time_values = [
-            i * 6 / 100 for i in range(101)
-        ]
+            equation = (
+                f"{a_value}y'' + {b_value}y' + "
+                f"{c_value}y = {d_value}"
+            )
 
-        y_values = [
-            float(result.subs(t, value).evalf())
-            for value in time_values
-        ]
+            transform = sp.latex(Y)
+            partial_fractions = sp.latex(partial)
+            solution = sp.latex(result)
 
-        graph_data = {
-            "time": time_values,
-            "values": y_values
-        }
+            initial_y = sp.simplify(result.subs(t, 0))
+            initial_dy = sp.simplify(
+                sp.diff(result, t).subs(t, 0)
+            )
 
-    except Exception as exc:
-        error = "Unable to calculate Laplace solution: " + str(exc)
-        residual = None
+            residual = sp.simplify(
+                a * sp.diff(result, t, 2)
+                + b * sp.diff(result, t)
+                + c * result - d
+            )
+
+            time_values = [i * 6 / 100 for i in range(101)]
+            y_values = [
+                float(sp.re(result.subs(t, value).evalf()))
+                for value in time_values
+            ]
+
+            graph_data = {
+                "time": time_values,
+                "values": y_values
+            }
+
+        except Exception as exc:
+            error = "Calculation error: " + str(exc)
 
     return render_template(
         "laplace.html",
@@ -371,15 +394,16 @@ def laplace():
         transform=transform,
         partial_fractions=partial_fractions,
         solution=solution,
-        initial_y=initial_y,
-        initial_dy=initial_dy,
         residual=residual,
         graph_data=graph_data,
-        error=error
+        error=error,
+        a_value=a_value,
+        b_value=b_value,
+        c_value=c_value,
+        d_value=d_value,
+        y0_value=y0_value,
+        dy0_value=dy0_value
     )
-
-
-
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

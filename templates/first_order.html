@@ -19,8 +19,9 @@
         }
 
         .main-container {
-            max-width: 950px;
-            margin: 45px auto;
+            max-width: 96vw;
+            width: 100%;
+            margin: 25px auto;
         }
 
         .solver-header {
@@ -53,23 +54,14 @@
 </head>
 
 <body>
-
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/dashboard">
-            ODE Solver Toolkit
-        </a>
-
-        <a href="/dashboard" class="btn btn-outline-light btn-sm">
-            Back to Dashboard
-        </a>
-    </div>
-</nav>
+<div style="padding:10px 16px;">
+    <a href="/dashboard" aria-label="Dashboard" title="Dashboard" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:#172b4d;color:#fff;border-radius:6px;text-decoration:none;font-size:18px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.12);">&#9776;</a>
+</div>
 
 <div class="container main-container">
 
     <div class="solver-header">
-        <h2 class="fw-bold">First-Order Differential Equation Solver</h2>
+        <h2 class="fw-bold" style="font-size:2.2rem;">First-Order Differential Equation Solver</h2>
 
         <p class="mb-0">
             Enter your equation coefficients and initial condition
@@ -185,12 +177,19 @@
         {% endif %}
 
     </div>
-
-    <footer class="text-center text-muted mt-4">
-        ODE Solver Toolkit | First-Order Solver
-    </footer>
-
 </div>
 
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.alert-success').forEach(function (el) {
+        setTimeout(function () {
+            el.style.transition = 'opacity 0.4s ease';
+            el.style.opacity = '0';
+            setTimeout(function () { el.style.display = 'none'; }, 400);
+        }, 2000);
+    });
+});
+</script>
 </body>
 </html>
