@@ -1,0 +1,251 @@
+# ARUSHA TECHNICAL COLLEGE
+
+## BACHELOR OF COMPUTER SCIENCE – SECOND YEAR
+
+### DIFFERENTIAL EQUATIONS (GSU 07312)
+
+# PROJECT REPORT
+
+## PROJECT TITLE: ODE SOLVER TOOLKIT
+
+**Submitted to:**  
+Beatrice Michael
+
+**Submitted by:**  
+Group Members:
+
+1. [Student Name 1] – [Registration Number]
+2. [Student Name 2] – [Registration Number]
+3. [Student Name 3] – [Registration Number]
+4. [Student Name 4] – [Registration Number]
+5. [Student Name 5] – [Registration Number]
+6. [Student Name 6] – [Registration Number]
+7. [Student Name 7] – [Registration Number]
+8. [Student Name 8] – [Registration Number]
+
+**Submission Date:** 8 January 2027
+
+---
+
+# ABSTRACT
+
+The ODE Solver Toolkit is a Python-based educational application designed to solve Ordinary Differential Equations (ODEs). The application provides symbolic solutions, numerical approximations, and graphical representations of differential equation problems.
+
+The system includes four main modules: First Order ODE Solver, Second Order ODE Solver, Numerical Methods, and Laplace Transform Solver. It uses Python libraries such as SymPy, NumPy, SciPy, and Matplotlib, together with Flask for the web application.
+
+The project aims to help students understand differential equations through mathematical computation, numerical methods, and visualization.
+
+# CHAPTER ONE: INTRODUCTION
+
+## 1.1 Background
+
+Differential equations are mathematical equations that involve derivatives of unknown functions. They are widely used in science, engineering, economics, physics, and computer science.
+
+Solving differential equations manually can be time-consuming, especially when equations become complicated. Computer-based tools can help perform calculations, verify solutions, and visualize mathematical behaviour.
+
+This project develops an ODE Solver Toolkit using Python to provide an educational solution for different types of ordinary differential equations.
+
+## 1.2 Problem Statement
+
+Students may experience difficulties when solving differential equations, applying numerical methods, and interpreting mathematical results.
+
+There is therefore a need for an application that can solve selected differential equations, perform numerical approximations, and display graphical results.
+
+## 1.3 General Objective
+
+To develop a Python-based application for solving and visualizing Ordinary Differential Equations.
+
+## 1.4 Specific Objectives
+
+- To solve first-order differential equations.
+- To solve second-order differential equations with constant coefficients.
+- To implement Euler and Runge-Kutta Fourth Order methods.
+- To solve differential equations using Laplace transforms.
+- To display graphical representations of selected solutions.
+- To provide a user-friendly application interface.
+
+## 1.5 Scope of the Project
+
+The project focuses on four main areas:
+
+1. First-order differential equations.
+2. Second-order differential equations.
+3. Numerical methods using Euler and RK4.
+4. Laplace transform techniques.
+
+# CHAPTER TWO: METHODOLOGY AND TECHNOLOGIES
+
+## 2.1 Development Methodology
+
+The project was developed through requirement analysis, system design, implementation, testing, and documentation.
+
+## 2.2 Programming Language
+
+Python was selected because it supports mathematical computation and application development.
+
+## 2.3 Technologies and Libraries
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Flask | Web application framework |
+| SymPy | Symbolic mathematics |
+| NumPy | Numerical calculations |
+| SciPy | Scientific computing |
+| Matplotlib | Graph generation |
+| HTML | Web page structure |
+| CSS | Web page styling |
+| JavaScript | Interactive web functionality |
+| Chart.js | Displaying charts |
+
+# CHAPTER THREE: SYSTEM DESIGN AND IMPLEMENTATION
+
+## 3.1 System Modules
+
+### 3.1.1 First Order ODE Solver
+
+This module solves first-order differential equations and displays their mathematical solutions.
+
+Example:
+
+y' + 2y = 6, y(0) = 1
+
+Solution:
+
+y = 3 - 2e^(-2x)
+
+### 3.1.2 Second Order ODE Solver
+
+This module solves second-order linear homogeneous differential equations with constant coefficients.
+
+Example:
+
+y'' - 3y' + 2y = 0
+
+Characteristic equation:
+
+r² - 3r + 2 = 0
+
+Roots:
+
+r = 1 and r = 2
+
+General solution:
+
+y = C₁e^x + C₂e^(2x)
+
+The module classifies roots as distinct real, repeated, or complex.
+
+### 3.1.3 Numerical Methods
+
+This module applies Euler and Runge-Kutta Fourth Order methods to approximate solutions.
+
+The project uses Newton's Law of Cooling as an example.
+
+Model:
+
+dT/dt = -k(T - Ts)
+
+Where:
+
+- T is the object's temperature.
+- Ts is the surrounding temperature.
+- k is the cooling constant.
+
+The numerical results are compared with the analytical solution.
+
+### 3.1.4 Laplace Transform Solver
+
+This module solves differential equations using Laplace transforms.
+
+Example:
+
+y'' + 3y' + 2y = 2
+
+Initial conditions:
+
+y(0) = 0 and y'(0) = 0
+
+Laplace-domain expression:
+
+Y(s) = 2/[s(s+1)(s+2)]
+
+Partial fractions:
+
+Y(s) = 1/s - 2/(s+1) + 1/(s+2)
+
+Inverse Laplace solution:
+
+y(t) = 1 - 2e^(-t) + e^(-2t)
+
+## 3.2 System Architecture
+
+The application consists of:
+
+- User interface: HTML, CSS and JavaScript.
+- Application layer: Flask.
+- Mathematical computation: SymPy and NumPy.
+- Visualization: Matplotlib and Chart.js.
+
+# CHAPTER FOUR: TESTING AND RESULTS
+
+## 4.1 Software Testing
+
+Testing is performed to verify that the application produces correct mathematical results for different inputs.
+
+## 4.2 Test Cases
+
+The project includes the following test cases:
+
+| Test ID | Module | Test Description |
+|---|---|---|
+| TC001 | First Order | Solve y' + 2y = 6 |
+| TC002 | First Order | Solve y' = 2xy |
+| TC003 | Second Order | Test distinct real roots |
+| TC004 | Second Order | Test repeated roots |
+| TC005 | Numerical | Test Newton cooling model |
+| TC006 | Laplace | Test inverse Laplace solution |
+
+Actual test outputs and PASS/FAIL statuses should be recorded after executing the tests.
+
+## 4.3 Results and Screenshots
+
+Insert screenshots of the following application pages:
+
+1. Home page.
+2. Dashboard.
+3. First Order Solver.
+4. Second Order Solver.
+5. Numerical Methods.
+6. Laplace Transform Solver.
+7. Testing results.
+
+# CHAPTER FIVE: CONCLUSION AND RECOMMENDATIONS
+
+## 5.1 Conclusion
+
+The ODE Solver Toolkit demonstrates how programming can be applied to solve Ordinary Differential Equations.
+
+It combines symbolic computation, numerical methods, and graphical visualization in an educational application.
+
+The project provides an opportunity for students to understand mathematical concepts and verify solutions using computer-based techniques.
+
+## 5.2 Recommendations
+
+Future improvements may include:
+
+- Supporting more types of differential equations.
+- Adding more numerical methods.
+- Supporting user-defined equations.
+- Improving graph customization.
+- Adding downloadable solution reports.
+
+# REFERENCES
+
+1. Python Documentation – https://docs.python.org/3/
+2. SymPy Documentation – https://docs.sympy.org/
+3. Flask Documentation – https://flask.palletsprojects.com/
+4. NumPy Documentation – https://numpy.org/doc/
+5. SciPy Documentation – https://docs.scipy.org/
+6. Matplotlib Documentation – https://matplotlib.org/stable/
+

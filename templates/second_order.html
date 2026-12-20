@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Second-Order Solver | ODE Toolkit</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .solver-header {
+            background: linear-gradient(135deg, #123c69, #087e8b);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .solver-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .result-box {
+            background: #eef8f3;
+            border-left: 5px solid #198754;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .form-control {
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">
+            ODE Solver Toolkit
+        </a>
+
+        <a href="/dashboard" class="btn btn-outline-light btn-sm">
+            Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="container main-container">
+
+    <div class="solver-header">
+        <h2 class="fw-bold">Second-Order Differential Equation Solver</h2>
+
+        <p class="mb-0">
+            Calculate characteristic roots and obtain the
+            general solution of a second-order ODE.
+        </p>
+    </div>
+
+    <div class="solver-card">
+
+        <h4 class="fw-bold mb-3">Equation Form</h4>
+
+        <div class="alert alert-info text-center">
+            \[
+                ay''+by'+cy=0
+            \]
+        </div>
+
+        <form method="POST">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">
+                        Coefficient a
+                    </label>
+
+                    <input type="number" step="any"
+                           name="a" class="form-control"
+                           placeholder="Enter a" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">
+                        Coefficient b
+                    </label>
+
+                    <input type="number" step="any"
+                           name="b" class="form-control"
+                           placeholder="Enter b" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">
+                        Coefficient c
+                    </label>
+
+                    <input type="number" step="any"
+                           name="c" class="form-control"
+                           placeholder="Enter c" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-4">
+                Solve Equation
+            </button>
+
+            <a href="/second-order" class="btn btn-secondary mt-4">
+                Reset
+            </a>
+
+        </form>
+
+        {% if error %}
+        <div class="alert alert-danger mt-4">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if solution %}
+
+        <div class="result-box">
+
+            <h4 class="text-success fw-bold">
+                Solution Results
+            </h4>
+
+            <hr>
+
+            <h6>Original Differential Equation:</h6>
+            <p>\[ {{ equation | safe }} \]</p>
+
+            <h6>Characteristic Equation:</h6>
+            <p>\[ {{ characteristic | safe }} \]</p>
+
+            <h6>Discriminant:</h6>
+            <p>{{ discriminant }}</p>
+
+            <h6>Root Classification:</h6>
+            <p>
+                <strong>{{ classification }}</strong>
+            </p>
+
+            <h6>Characteristic Roots:</h6>
+            <p>{{ roots }}</p>
+
+            <h6>General Solution:</h6>
+            <p>\[ {{ solution | safe }} \]</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <footer class="text-center text-muted mt-4">
+        ODE Solver Toolkit | Second-Order Solver
+    </footer>
+
+</div>
+
+</body>
+</html>
